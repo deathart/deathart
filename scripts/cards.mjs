@@ -1,7 +1,8 @@
 // Dessine les deux cartes du README à partir de l'API GitHub : node scripts/cards.mjs
 // - profile/stats.svg : un an de contributions en relief low-poly, un sommet par jour ;
 // - profile/top-langs.svg : les langages des dépôts actifs, privés compris (seuls les totaux sont publiés).
-// PROFILE_TOKEN doit pouvoir lire les dépôts privés. À la moindre erreur, rien n'est écrit : les cartes en place restent.
+// PROFILE_TOKEN sert aux langages et doit pouvoir lire les dépôts privés. Les contributions viennent du calendrier public :
+// par l'API, un token « fine-grained » en oublie une partie. À la moindre erreur, rien n'est écrit : les cartes en place restent.
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 const LARGEUR = 840
@@ -23,21 +24,31 @@ async function lire(token) {
     if (!r.ok || corps.errors) throw new Error(`GitHub ${r.status} : ${corps.errors?.map(e => e.message).join(', ') ?? corps.message}`)
     return corps.data.viewer
   }
-  const { contributionsCollection: { contributionCalendar: calendrier } } = await demander(
-    'query { viewer { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }')
-  const jours = calendrier.weeks.flatMap(s => s.contributionDays.map(j => ({ date: j.date, n: j.contributionCount })))
-
+  const { login } = await demander('query { viewer { login } }')
   const depots = []
   for (let suite = null; ;) {
     const { repositories: page } = await demander(`query ($suite: String) { viewer { repositories(first: 50, after: $suite, ownerAffiliations: OWNER, isFork: false) {
       pageInfo { hasNextPage endCursor }
-      nodes { isPrivate pushedAt languages(first: 30) { edges { size node { name } } } } } } }`, { suite })
-    depots.push(...page.nodes)
+      nodes { name isPrivate pushedAt languages(first: 30) { edges { size node { name } } } } } } }`, { suite })
+    // Le dépôt du profil ne contient que ce script : il ne compte pas.
+    depots.push(...page.nodes.filter(d => d.name.toLowerCase() !== login.toLowerCase()))
     if (!page.pageInfo.hasNextPage) break
     suite = page.pageInfo.endCursor
   }
   if (!depots.some(d => d.isPrivate)) throw new Error('PROFILE_TOKEN ne voit aucun dépôt privé : les langages seraient faux.')
-  return { jours, langages: compterLangages(depots) }
+  return { jours: await lireCalendrier(login), langages: compterLangages(depots) }
+}
+
+async function lireCalendrier(login) {
+  const r = await fetch(`https://github.com/users/${login}/contributions`, { headers: { 'user-agent': 'profile-cards', 'accept-language': 'en' }, signal: AbortSignal.timeout(30_000) })
+  if (!r.ok) throw new Error(`Calendrier public : ${r.status}`)
+  const html = await r.text(), nombre = t => parseInt(t.replaceAll(',', '')) || 0
+  const bulles = new Map([...html.matchAll(/for="([^"]+)"[^>]*>([^<]+)</g)].map(([, id, t]) => [id, nombre(t)]))
+  const jours = [...html.matchAll(/data-date="([^"]+)" id="([^"]+)"/g)].map(([, date, id]) => ({ date, n: bulles.get(id) ?? 0 })).sort((a, b) => a.date < b.date ? -1 : 1)
+  // Le total affiché par GitHub sert de contrôle, au cas où la page changerait de forme.
+  const total = nombre(html.match(/<h2[^>]*>\s*([\d,]+)\s+contribution/)?.[1] ?? ''), somme = jours.reduce((s, j) => s + j.n, 0)
+  if (jours.length < 364 || !total || somme !== total) throw new Error(`Calendrier public illisible : ${jours.length} jours, ${somme} contributions lues pour ${total} annoncées.`)
+  return jours
 }
 
 // Moyenne des parts par dépôt : en octets, un seul dépôt plein de code tiers (Unity, WordPress) écraserait les autres.
