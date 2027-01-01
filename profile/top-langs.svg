@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="308" viewBox="0 0 840 308" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, Ubuntu, sans-serif">
 <title id="t">Most used languages</title>
-<desc id="d">TypeScript 39.7%, C# 18.1%, PHP 10.7%, Vue 9.8%, JavaScript 4.1%, Python 3.7%</desc>
+<desc id="d">TypeScript 38.7%, C# 17.6%, PHP 10.4%, Vue 9.5%, JavaScript 6.6%, Python 3.6%</desc>
 <rect width="840" height="308" rx="14" fill="#f6b65c"/>
 <text x="28" y="36" font-size="18" font-weight="700" fill="#2b2540" text-anchor="start">Most used languages</text>
 <text x="28" y="56" font-size="12" font-weight="400" fill="#5a4038" text-anchor="start">Average share per repository active in the last 12 months, private ones included</text>
@@ -8,7 +8,7 @@
 <polygon points="130.0,84.0 690.0,84.0 690.0,102.0 130.0,102.0" fill="#14616a" stroke="#14616a" stroke-width=".6" stroke-linejoin="round"/>
 <polygon points="130.0,84.0 139.0,77.0 699.0,77.0 690.0,84.0" fill="#3f98a0" stroke="#3f98a0" stroke-width=".6" stroke-linejoin="round"/>
 <polygon points="690.0,84.0 699.0,77.0 699.0,95.0 690.0,102.0" fill="#0c444b" stroke="#0c444b" stroke-width=".6" stroke-linejoin="round"/>
-<text x="709.0" y="98" font-size="14" font-weight="600" fill="#2b2540" text-anchor="start">40%</text>
+<text x="709.0" y="98" font-size="14" font-weight="600" fill="#2b2540" text-anchor="start">39%</text>
 <text x="116" y="134" font-size="14" font-weight="600" fill="#2b2540" text-anchor="end">C#</text>
 <polygon points="130.0,120.0 385.4,120.0 385.4,138.0 130.0,138.0" fill="#14616a" stroke="#14616a" stroke-width=".6" stroke-linejoin="round"/>
 <polygon points="130.0,120.0 139.0,113.0 394.4,113.0 385.4,120.0" fill="#3f98a0" stroke="#3f98a0" stroke-width=".6" stroke-linejoin="round"/>
@@ -18,17 +18,17 @@
 <polygon points="130.0,156.0 280.4,156.0 280.4,174.0 130.0,174.0" fill="#14616a" stroke="#14616a" stroke-width=".6" stroke-linejoin="round"/>
 <polygon points="130.0,156.0 139.0,149.0 289.4,149.0 280.4,156.0" fill="#3f98a0" stroke="#3f98a0" stroke-width=".6" stroke-linejoin="round"/>
 <polygon points="280.4,156.0 289.4,149.0 289.4,167.0 280.4,174.0" fill="#0c444b" stroke="#0c444b" stroke-width=".6" stroke-linejoin="round"/>
-<text x="299.4" y="170" font-size="14" font-weight="600" fill="#2b2540" text-anchor="start">11%</text>
+<text x="299.4" y="170" font-size="14" font-weight="600" fill="#2b2540" text-anchor="start">10%</text>
 <text x="116" y="206" font-size="14" font-weight="600" fill="#2b2540" text-anchor="end">Vue</text>
 <polygon points="130.0,192.0 267.5,192.0 267.5,210.0 130.0,210.0" fill="#14616a" stroke="#14616a" stroke-width=".6" stroke-linejoin="round"/>
 <polygon points="130.0,192.0 139.0,185.0 276.5,185.0 267.5,192.0" fill="#3f98a0" stroke="#3f98a0" stroke-width=".6" stroke-linejoin="round"/>
 <polygon points="267.5,192.0 276.5,185.0 276.5,203.0 267.5,210.0" fill="#0c444b" stroke="#0c444b" stroke-width=".6" stroke-linejoin="round"/>
-<text x="286.5" y="206" font-size="14" font-weight="600" fill="#2b2540" text-anchor="start">10%</text>
+<text x="286.5" y="206" font-size="14" font-weight="600" fill="#2b2540" text-anchor="start">9%</text>
 <text x="116" y="242" font-size="14" font-weight="600" fill="#2b2540" text-anchor="end">JavaScript</text>
-<polygon points="130.0,228.0 187.8,228.0 187.8,246.0 130.0,246.0" fill="#14616a" stroke="#14616a" stroke-width=".6" stroke-linejoin="round"/>
-<polygon points="130.0,228.0 139.0,221.0 196.8,221.0 187.8,228.0" fill="#3f98a0" stroke="#3f98a0" stroke-width=".6" stroke-linejoin="round"/>
-<polygon points="187.8,228.0 196.8,221.0 196.8,239.0 187.8,246.0" fill="#0c444b" stroke="#0c444b" stroke-width=".6" stroke-linejoin="round"/>
-<text x="206.8" y="242" font-size="14" font-weight="600" fill="#2b2540" text-anchor="start">4%</text>
+<polygon points="130.0,228.0 225.9,228.0 225.9,246.0 130.0,246.0" fill="#14616a" stroke="#14616a" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="130.0,228.0 139.0,221.0 234.9,221.0 225.9,228.0" fill="#3f98a0" stroke="#3f98a0" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="225.9,228.0 234.9,221.0 234.9,239.0 225.9,246.0" fill="#0c444b" stroke="#0c444b" stroke-width=".6" stroke-linejoin="round"/>
+<text x="244.9" y="242" font-size="14" font-weight="600" fill="#2b2540" text-anchor="start">7%</text>
 <text x="116" y="278" font-size="14" font-weight="600" fill="#2b2540" text-anchor="end">Python</text>
 <polygon points="130.0,264.0 182.3,264.0 182.3,282.0 130.0,282.0" fill="#14616a" stroke="#14616a" stroke-width=".6" stroke-linejoin="round"/>
 <polygon points="130.0,264.0 139.0,257.0 191.3,257.0 182.3,264.0" fill="#3f98a0" stroke="#3f98a0" stroke-width=".6" stroke-linejoin="round"/>
